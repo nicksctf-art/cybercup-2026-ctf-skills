@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "ctf-audio-signals",
+      "file": "audio-signals.md",
+      "description": "CTF audio and signal analysis skill. Recovers flags from WAV/MP3/OGG/FLAC: metadata tags, spectrogram-hidden text, Morse/DTMF tones, SSTV images, LSB audio stego, reversed/slowed audio, stereo-channel and phase tricks, and modem/data-over-sound. Use when a flag ships as an audio file or the prompt says listen, tone, frequency, spectrogram, Morse, or SSTV."
+    },
+    {
+      "name": "ctf-classical-ciphers",
+      "file": "classical-ciphers.md",
+      "description": "CTF classical cipher skill. Identifies and breaks pre-modern ciphers: Caesar/ROT shifts, Vigenère, monoalphabetic substitution, Atbash, affine, XOR-with-short-key, rail fence and columnar transposition, Playfair, Bacon, polybius/ADFGVX, and keyword ciphers. Use when a flag is letter-heavy gibberish of roughly natural word length and the prompt says decrypt/cipher/key rather than decode."
+    },
+    {
+      "name": "ctf-cryptography",
+      "file": "cryptography.md",
+      "description": "CTF modern cryptography skill. Covers hash identification and cracking (MD5/SHA/NTLM/bcrypt), RSA attacks (small e, common modulus, Wiener, Fermat, factordb), AES/ECB/CBC pitfalls, XOR and one-time-pad reuse, PEM/certificate parsing, JWT tampering, and encoding-vs-encryption disambiguation. Use when a flag involves keys, PEM blocks, big integers (n/e/c), hashes, or the prompt names an algorithm like RSA/AES/XOR."
+    },
+    {
+      "name": "ctf-triage",
+      "file": "ctf-triage.md",
+      "description": "First-response triage skill for CTF puzzles. Classifies an unknown artifact (string, file, URL, image, audio) into the correct puzzle family before solving, so you don't waste a 30-minute match on the wrong technique. Use this FIRST on every flag: it maps recognition patterns to the right family playbook (encodings, classical ciphers, cryptography, image/stego, documents, audio, file forensics, OSINT, web)."
+    },
+    {
+      "name": "ctf-document-inspection",
+      "file": "document-inspection.md",
+      "description": "CTF document inspection skill. Pulls hidden data from PDFs and Office files (DOCX/XLSX/PPTX): metadata, hidden/white text, layers and annotations, embedded objects and attachments, JavaScript, revision history, redaction failures, and the underlying XML/zip structure. Use when a flag ships as a PDF or Office document, or the prompt mentions metadata, hidden text, comments, tracked changes, or redaction."
+    },
+    {
+      "name": "ctf-encodings",
+      "file": "encodings.md",
+      "description": "CTF encoding/decoding skill. Recognises and reverses data encodings (not encryption): Base64/Base32/Base58/Base85, hex, binary, decimal, octal, URL-encoding, HTML entities, Morse, Baudot, Braille, ROT13/ROT47, and multi-layer 'decode until readable' chains. Use when a flag is an opaque string made of a limited character set, or the prompt says decode/convert/translate rather than decrypt."
+    },
+    {
+      "name": "ctf-file-forensics",
+      "file": "file-forensics.md",
+      "description": "CTF file forensics skill. Identifies and repairs unknown/corrupt files via magic bytes, carves embedded files (binwalk/foremost), cracks and inspects archives (zip/rar/7z/gz), analyses network captures (pcap) with Wireshark/tshark, recovers data from disk/memory images, and reverses simple binaries. Use when a flag ships as an unknown, corrupt, or container file, a packet capture, or a disk/memory dump."
+    },
+    {
+      "name": "ctf-image-stego",
+      "file": "image-stego.md",
+      "description": "CTF image analysis and steganography skill. Extracts hidden data from PNG/JPG/BMP/GIF: strings and appended archives, EXIF metadata, LSB steganography, steghide/outguess payloads, zsteg, colour-plane and bit-plane analysis, stereograms, QR/barcodes, and altered/wrong-size headers. Use when a flag ships as an image or the prompt says look closer / hidden / zoom / spectrum on a picture."
+    },
+    {
+      "name": "ctf-osint",
+      "file": "osint.md",
+      "description": "CTF open-source intelligence skill. Solves 'who/where/when' flags from public sources: reverse image search and image geolocation, EXIF GPS, username/handle pivoting across platforms, people and company lookups, historical web archives, map/street-view landmark identification, and metadata-to-source tracing. Use when a flag is a person, handle, photo, location, event, or organisation to identify using only public information."
+    },
+    {
+      "name": "ctf-self-learning",
+      "file": "self-learning.md",
+      "description": "Self-improvement protocol for the CTF skill set. Tells Claude WHEN and HOW to capture a new technique, tool, or pattern it discovers while solving, record it as a reusable method lesson, and sync it back to the shared repo so the next VM clone is smarter. Use after solving a flag, discovering a tool/trick, or hitting (and escaping) a dead end. NEVER records actual flags or secrets — methods only."
+    },
+    {
+      "name": "ctf-web-exploitation",
+      "file": "web-exploitation.md",
+      "description": "CTF web application skill. Finds flags in web challenges via source/comment inspection, robots.txt and directory discovery, parameter and cookie tampering, IDOR, SQL injection, command injection, path traversal/LFI, SSTI, XSS, JWT/auth bypass, and client-side logic review. Use when a flag is behind a URL, login, form, API, or web parameter. Scope: only the challenge-provided targets."
+    }
+  ]
+}
