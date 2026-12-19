@@ -13,8 +13,20 @@ DRY_RUN=0
 
 cd "$CTF_DIR"
 
+# Find a working Python 3. On Windows, `python3` may be a Store stub that
+# exists on PATH but does not run, so test each candidate instead of trusting PATH.
+PY="${PYTHON:-}"
+if [[ -z "$PY" ]]; then
+  for cand in python3 python; do
+    if "$cand" -c 'import sys; sys.exit(sys.version_info[0] != 3)' >/dev/null 2>&1; then
+      PY="$cand"; break
+    fi
+  done
+fi
+[[ -n "$PY" ]] || { echo "ctf-sync: no working Python 3 found (set PYTHON=...)" >&2; exit 1; }
+
 echo "== ctf-sync: rebuilding index =="
-python3 ./build-index.py
+"$PY" ./build-index.py
 
 echo "== ctf-sync: staging =="
 git add -A
@@ -26,19 +38,21 @@ fi
 
 echo "== ctf-sync: scrubbing staged changes =="
 if [[ $DRY_RUN -eq 1 ]]; then
-  python3 ./scrub.py --dry-run
+  "$PY" ./scrub.py --dry-run
 else
-  python3 ./scrub.py
+  "$PY" ./scrub.py
+fi
+
+if [[ $DRY_RUN -eq 1 ]]; then
+  echo "== ctf-sync: --dry-run, would commit and push these changes to origin/$CTF_BRANCH =="
+  git diff --cached --stat
+  git reset -q   # unstage again: a dry run must leave no trace
+  exit 0
 fi
 
 echo "== ctf-sync: committing =="
 MSG="${CTF_SYNC_MSG:-sync: journal + index update ($(date -u +%Y-%m-%dT%H:%M:%SZ))}"
 git commit -m "$MSG"
-
-if [[ $DRY_RUN -eq 1 ]]; then
-  echo "== ctf-sync: --dry-run, not pushing. Would run: git push origin $CTF_BRANCH =="
-  exit 0
-fi
 
 echo "== ctf-sync: pushing =="
 git push origin "$CTF_BRANCH"

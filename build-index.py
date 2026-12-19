@@ -39,12 +39,19 @@ def count_lessons():
     if not JOURNAL.is_dir():
         return counts
     for f in sorted(JOURNAL.glob("*.md")):
-        text = f.read_text(errors="replace")
+        if f.name == "README.md":  # format guide, contains an example lesson
+            continue
+        text = f.read_text(encoding="utf-8", errors="replace")
         fam_m = re.search(r'^family:\s*(.+)$', text, re.MULTILINE)
         if fam_m:
             fam = fam_m.group(1).strip()
             counts[fam] = counts.get(fam, 0) + 1
     return counts
+
+
+def write_lf(path, text):
+    """Write UTF-8 with LF endings on every OS, so a rebuild is byte-identical."""
+    path.write_bytes(text.encode("utf-8"))
 
 
 def truncate(s, n=140):
@@ -56,7 +63,7 @@ def main():
     for path in sorted(REPO.glob("*.md")):
         if path.name in SKIP:
             continue
-        text = path.read_text(errors="replace")
+        text = path.read_text(encoding="utf-8", errors="replace")
         parsed = parse_frontmatter(text)
         if not parsed:
             continue
@@ -81,9 +88,7 @@ def main():
             for s in skills
         ],
     }
-    (REPO / "claude-skills.json").write_text(
-        json.dumps(skills_json, indent=2, ensure_ascii=False) + "\n"
-    )
+    write_lf(REPO / "claude-skills.json", json.dumps(skills_json, indent=2, ensure_ascii=False) + "\n")
 
     # --- MANIFEST.md ---
     lines = [
@@ -101,7 +106,7 @@ def main():
             f"| `{s['name']}` | {s['file']} | {s['lessons']} | {truncate(s['description'])} |"
         )
     lines.append("")
-    (REPO / "MANIFEST.md").write_text("\n".join(lines))
+    write_lf(REPO / "MANIFEST.md", "\n".join(lines))
 
     print(f"Indexed {len(skills)} skills, {total_lessons} lessons -> MANIFEST.md, claude-skills.json")
 

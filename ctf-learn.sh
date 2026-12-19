@@ -36,6 +36,13 @@ slugify() {
 
 DATE="$(date +%Y-%m-%d)"
 
+# Never clobber an existing lesson: add -2, -3, ... if the name is taken.
+unique_path() {
+  local base="$1" path="$1.md" n=2
+  while [[ -e "$path" ]]; do path="${base}-${n}.md"; n=$((n + 1)); done
+  echo "$path"
+}
+
 if [[ -z "$FAMILY" || -z "$TITLE" ]]; then
   # Interactive mode: build a templated lesson and hand it to $EDITOR.
   TMP="$(mktemp)"
@@ -53,12 +60,17 @@ EOF
   "$EDITOR" "$TMP"
   FAMILY="$(grep -m1 '^family:' "$TMP" | sed 's/^family:\s*//' | awk '{print $1}')"
   TITLE="$(grep -m1 '^title:' "$TMP" | sed 's/^title:\s*//')"
+  if [[ -z "$FAMILY" || -z "$TITLE" || "$FAMILY" == REPLACE_WITH_SLUG || "$TITLE" == REPLACE_WITH_TITLE ]]; then
+    rm -f "$TMP"
+    echo "Lesson not saved: fill in family and title." >&2
+    exit 1
+  fi
   SLUG="$(slugify "$TITLE")"
-  OUT="$JOURNAL_DIR/${DATE}-${SLUG}.md"
+  OUT="$(unique_path "$JOURNAL_DIR/${DATE}-${SLUG}")"
   mv "$TMP" "$OUT"
 else
   SLUG="$(slugify "$TITLE")"
-  OUT="$JOURNAL_DIR/${DATE}-${SLUG}.md"
+  OUT="$(unique_path "$JOURNAL_DIR/${DATE}-${SLUG}")"
   {
     echo "family: $FAMILY"
     echo "title: $TITLE"
