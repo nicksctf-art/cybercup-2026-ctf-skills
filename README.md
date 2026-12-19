@@ -1,5 +1,8 @@
 # CyberCup 2026 — CTF Solver Skills
 
+[![CI](https://github.com/nicksctf-art/cybercup-2026-ctf-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/nicksctf-art/cybercup-2026-ctf-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A set of Claude-skill-style playbooks for **CyberCup 2026** (10 operations × 10 flags,
 ~30-minute matches, on the "Stalli Linux" toolbox). Each file is a `SKILL.md`-style
 playbook: YAML frontmatter (`name` + `description`) followed by a practical body.
@@ -76,6 +79,24 @@ git pull --rebase        # get the latest lessons
 - `ctf-sync.sh` — scrub + rebuild index + commit + push
 - `scrub.py` — flag/secret guard (blocks unsafe pushes)
 - `build-index.py` — regenerate `MANIFEST.md` + `claude-skills.json`
+
+## Testing
+
+The scrubber is the one piece that must not fail silently. A leaked flag can't be
+taken back. So it has its own test suite, and CI runs it on every push:
+
+```bash
+pip install pytest
+pytest -v
+```
+
+| Suite | What it proves |
+|-------|----------------|
+| `tests/test_scrub.py` | Flags, GitHub/AWS tokens and private keys are caught; placeholders like `word{...}` are not; allowlisted docs are still checked for keys and tokens; **renamed** files can't dodge the scan; scrubbing outside a git repo fails closed; the repo passes its own guard (`scrub.py --all`). |
+| `tests/test_build_index.py` | Frontmatter parsing, lesson counting, and that the committed `MANIFEST.md` / `claude-skills.json` match a fresh rebuild. |
+| `tests/test_shell_scripts.py` | `ctf-learn.sh` never overwrites a lesson; `ctf-sync.sh --dry-run` leaves no commit and nothing staged; a flag in a lesson stops the sync before commit. |
+
+CI also runs `shellcheck` on both shell scripts.
 
 ## Ethics / scope
 
