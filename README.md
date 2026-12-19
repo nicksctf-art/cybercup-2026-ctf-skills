@@ -3,6 +3,8 @@
 [![CI](https://github.com/nicksctf-art/cybercup-2026-ctf-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/nicksctf-art/cybercup-2026-ctf-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> Built with Claude Code and curated by the repo owner.
+
 A set of Claude-skill-style playbooks for **CyberCup 2026** (10 operations × 10 flags,
 ~30-minute matches, on the "Stalli Linux" toolbox). Each file is a `SKILL.md`-style
 playbook: YAML frontmatter (`name` + `description`) followed by a practical body.
@@ -65,7 +67,7 @@ git clone <your-repo-url> ctf && cd ctf
 export CTF_DIR="$PWD" CTF_BRANCH=main
 chmod +x ctf-learn.sh ctf-sync.sh scrub.py build-index.py
 git config user.name "ctf-agent"; git config user.email "ctf-agent@local"
-# auth for push: gh auth login   (or a PAT in the remote URL / credential helper)
+# auth for push: gh auth login   (or a credential helper; never put a token in the remote URL)
 
 # each match
 git pull --rebase        # get the latest lessons
